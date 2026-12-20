@@ -62,9 +62,9 @@ export const getCertPublisher = async (cert: string, cert_pass: string) => {
 };
 
 export const priConfig = async (program: ProgramOptions) => {
-  const { makePri, priConfig, createPri } = program;
-  if (createPri) {
-    const args = ['createconfig', '/cf', priConfig, '/dq', 'en-US'];
+  const { makePri, priConfigPath, createPriConfig, createPri } = program;
+  if (createPri && createPriConfig) {
+    const args = ['createconfig', '/cf', priConfigPath, '/dq', 'en-US'];
     log.debug('Creating pri config.');
     await run(makePri, args);
   } else {
@@ -73,7 +73,7 @@ export const priConfig = async (program: ProgramOptions) => {
 };
 
 export const pri = async (program: ProgramOptions) => {
-  const { makePri, priConfig, layoutDir, priFile, appManifestLayout, createPri } = program;
+  const { makePri, priConfigPath, layoutDir, priFile, appManifestLayout, createPri } = program;
   if (createPri) {
     log.debug('Making pri.');
     const args = [
@@ -81,7 +81,7 @@ export const pri = async (program: ProgramOptions) => {
       '/pr',
       layoutDir,
       '/cf',
-      priConfig,
+      priConfigPath,
       '/mn',
       appManifestLayout,
       '/of',
